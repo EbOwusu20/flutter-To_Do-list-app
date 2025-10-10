@@ -10,6 +10,8 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  final _controller = TextEditingController();
+
   final List _task = [
     ["Make Tutorials", false],
     ["Do an Exercise", false]
@@ -21,12 +23,30 @@ class _HomePageState extends State<HomePage> {
     });
   }
 
+  void newTaskAdded() {
+    setState(() {
+      _task.add([_controller.text, false]);
+      _controller.clear();
+    });
+    Navigator.of(context).pop();
+  }
+
   void createNewTask() {
     showDialog(
         context: context,
         builder: (context) {
-          return DialogBox();
+          return DialogBox(
+            controller: _controller,
+            onSave: newTaskAdded,
+            onCancel: () => Navigator.of(context).pop(),
+          );
         });
+  }
+
+  void deleteTask(int index) {
+    setState(() {
+      _task.removeAt(index);
+    });
   }
 
   @override
@@ -49,6 +69,7 @@ class _HomePageState extends State<HomePage> {
                 taskName: _task[index][0],
                 taskCompleted: _task[index][1],
                 onChanged: (value) => _checkboxChanged(value, index),
+                deleteFunction: (context) => deleteTask(index),
               );
             }));
   }

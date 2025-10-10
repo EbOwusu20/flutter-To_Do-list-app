@@ -2,7 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_5/Utilities/buttons.dart';
 
 class DialogBox extends StatelessWidget {
-  const DialogBox({super.key});
+  final controller;
+  VoidCallback onSave;
+  VoidCallback onCancel;
+
+  DialogBox(
+      {super.key,
+      required this.controller,
+      required this.onSave,
+      required this.onCancel});
 
   @override
   Widget build(BuildContext context) {
@@ -15,6 +23,7 @@ class DialogBox extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: TextField(
+                controller: controller,
                 decoration: InputDecoration(
                     border: OutlineInputBorder(), hintText: "Add a task name "),
               ),
@@ -22,11 +31,11 @@ class DialogBox extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                Buttons(onPressed: () {}, text: "Save"),
+                Buttons(onPressed: onSave, text: "Save"),
                 const SizedBox(
                   width: 8,
                 ),
-                Buttons(onPressed: () {}, text: "Cancel")
+                Buttons(onPressed: onCancel, text: "Cancel")
               ],
             )
           ],
